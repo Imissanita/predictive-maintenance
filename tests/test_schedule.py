@@ -33,6 +33,9 @@ def test_hand_calculation():
     e = evaluate(m, jobs, SMALL)
     assert e["labor_cost"] == 20                                  # 2 h x 10
     assert e["expected_failure_cost"] == pytest.approx(1000)      # 100 + 0 + 900
+    # if only machine 3 really failed: 20 labor + 1000
+    real = evaluate(m.assign(machine_failure=[0, 0, 1]), jobs, SMALL)
+    assert real["cost_with_real_outcomes"] == pytest.approx(1020)
     fcfs = first_come_first_served(m, SMALL)
     assert fcfs == [(0, 0, 0)]                                    # takes the first request
     assert evaluate(m, fcfs, SMALL)["total_expected_cost"] == pytest.approx(1720)

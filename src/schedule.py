@@ -124,21 +124,27 @@ def first_come_first_served(machines, a, alerts_only=False):
 
 
 def evaluate(machines, jobs, a):
-    """Score any schedule with exactly the same cost formula."""
+    """Score any schedule with exactly the same cost formula.
+
+    total_expected_cost uses the predicted risk. cost_with_real_outcomes uses the
+    true label (1 = failed, 0 = did not) instead, as a check on the predictions."""
     c = Costs(a)
     plan = {i: (t, s) for i, t, s in jobs}
-    labor = failure = 0.0
+    labor = failure = real = 0.0
     caught = 0
     for m in machines.itertuples():
         if m.Index in plan:
             t, s = plan[m.Index]
             labor += c.labor(m, c.techs[t], s)
             failure += c.failure(m, s)
+            real += c.failure(m._replace(risk=m.machine_failure), s)
             caught += m.machine_failure
         else:
             failure += c.failure(m)
+            real += c.failure(m._replace(risk=m.machine_failure))
     return {"machines_serviced": len(plan), "labor_cost": labor,
             "expected_failure_cost": failure, "total_expected_cost": labor + failure,
+            "cost_with_real_outcomes": labor + real,
             "real_failures_serviced": int(caught),
             "real_failures_in_group": int(machines.machine_failure.sum())}
 

@@ -106,5 +106,5 @@ with tab_compare:
                "'Alerts only' takes just the machines the model flagged.")
     st.caption("The optimized schedule minimizes this same expected cost, so it cannot do worse on it "
                "when solved to optimality. What matters is the size of the gap, and whether it stays "
-               "when you change the assumptions. 'Real failures serviced' uses the true labels, "
+               "when you change the assumptions. 'cost_with_real_outcomes' and 'real_failures' use the true labels, "
                "which the scheduler never sees.")

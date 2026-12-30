@@ -53,7 +53,40 @@ Waiting for a later shift adds risk.
 - *No maintenance*
 
 ## Results
-Not filled in yet. Run `run_all.py` on the real dataset and copy your own numbers here.
+From running the project on the full dataset (10,000 readings, 339 failures, 3.39%).
+
+**Failure rates (SQL)**
+- By product type: L 3.92%, M 2.77%, H 2.09%.
+- Tool wear: 2.2% to 2.7% in every band below 200 minutes, then 15.1% from 200 to 249 minutes.
+- Torque: 0.56% at 30-39 Nm, but 38.7% at 60-69 Nm. Very low torque is also risky.
+- Label problems: 9 failures have no reason, and 18 readings have a reason but no failure.
+
+**Predicting failure** (2,000 test rows, 68 failures)
+
+| Model | Precision | Recall | F1 | PR-AUC |
+|---|---|---|---|---|
+| Logistic regression | 0.508 | 0.471 | 0.489 | 0.466 |
+| Random forest (chosen by cross-validation) | 0.903 | 0.824 | 0.862 | 0.864 |
+| Random guessing | | | | 0.034 |
+
+The random forest found 56 of 68 failures, with 6 false alarms.
+
+**Schedules** (average of 20 random groups of 60 machines, using the example costs)
+
+| Schedule | Machines serviced | Expected cost | Cost with real outcomes |
+|---|---|---|---|
+| Optimized | 5.2 | 1,142 | 1,181 |
+| FCFS, alerts only | 2.0 | 1,486 | 1,328 |
+| FCFS, all | 21.9 | 4,158 | 4,290 |
+| No maintenance | 0.0 | 4,392 | 4,600 |
+
+- Most of the saving comes from the prediction. Servicing only the flagged machines
+  already removes most of the cost.
+- The optimized schedule was 11% cheaper than "alerts only" with real outcomes on average,
+  but it was cheaper in only 4 of 20 groups and more expensive in 15. It pays for extra
+  services most of the time, and gains a lot when one of them prevents a missed failure
+  (it serviced 40 of 45 failures, against 36).
+- The groups are drawn from the same 2,000 test rows, so they overlap. This is a small test.
 
 ## Assumptions
 Every cost, wage, skill, shift limit, service time and the service success rate in
