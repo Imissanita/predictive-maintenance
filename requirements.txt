@@ -1,5 +1,9 @@
 pandas
+scikit-learn
+joblib
 pymysql
 cryptography
 python-dotenv
+pulp>=3,<4
+streamlit
 pytest

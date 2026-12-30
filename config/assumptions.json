@@ -1,0 +1,21 @@
+{
+  "note": "ASSUMPTIONS. Every number here is an invented example, not real factory data. Change them in this file or in the dashboard.",
+  "currency": "USD",
+  "service_success": 0.9,
+  "technicians": [
+    {"name": "Tech A", "hourly_rate": 20, "skill_L": true,  "skill_M": false, "skill_H": false, "max_shifts": 1},
+    {"name": "Tech B", "hourly_rate": 24, "skill_L": true,  "skill_M": true,  "skill_H": false, "max_shifts": 1},
+    {"name": "Tech C", "hourly_rate": 26, "skill_L": true,  "skill_M": true,  "skill_H": false, "max_shifts": 2},
+    {"name": "Tech D", "hourly_rate": 32, "skill_L": true,  "skill_M": true,  "skill_H": true,  "max_shifts": 1}
+  ],
+  "shifts": [
+    {"name": "Morning", "hours": 8, "pay_multiplier": 1.0},
+    {"name": "Evening", "hours": 8, "pay_multiplier": 1.1},
+    {"name": "Night",   "hours": 6, "pay_multiplier": 1.3}
+  ],
+  "machine_types": [
+    {"machine_type": "L", "service_hours": 1.5, "failure_cost": 1500},
+    {"machine_type": "M", "service_hours": 2.0, "failure_cost": 2500},
+    {"machine_type": "H", "service_hours": 2.5, "failure_cost": 4000}
+  ]
+}
