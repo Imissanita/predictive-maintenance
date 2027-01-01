@@ -1,0 +1,7 @@
+machine_type,tool_state,total_readings,failures,failure_rate_pct
+H,under 200 min,928,13,1.40
+H,worn (200+ min),75,8,10.67
+L,under 200 min,5497,143,2.60
+L,worn (200+ min),503,92,18.29
+M,under 200 min,2774,60,2.16
+M,worn (200+ min),223,23,10.31

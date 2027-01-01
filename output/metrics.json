@@ -1,0 +1,35 @@
+{
+  "train_rows": 8000,
+  "test_rows": 2000,
+  "test_failures": 68,
+  "pr_auc_of_guessing": 0.034,
+  "models": {
+    "Logistic regression": {
+      "cv_pr_auc": 0.4808691663937592,
+      "threshold": 0.22759786276614968,
+      "precision": 0.5079365079365079,
+      "recall": 0.47058823529411764,
+      "f1": 0.48854961832061067,
+      "pr_auc": 0.46572199239710754,
+      "brier": 0.023999010423241762,
+      "true_alerts": 32,
+      "false_alerts": 31,
+      "missed_failures": 36,
+      "correct_no_alert": 1901
+    },
+    "Random forest": {
+      "cv_pr_auc": 0.8608950367628515,
+      "threshold": 0.3745130194366359,
+      "precision": 0.9032258064516129,
+      "recall": 0.8235294117647058,
+      "f1": 0.8615384615384616,
+      "pr_auc": 0.8637537288258555,
+      "brier": 0.008634605620188958,
+      "true_alerts": 56,
+      "false_alerts": 6,
+      "missed_failures": 12,
+      "correct_no_alert": 1926
+    }
+  },
+  "best_model": "Random forest"
+}
