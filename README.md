@@ -1,5 +1,7 @@
 # Predictive maintenance
 
+Live page: https://predictive-maintenance-site.vercel.app
+
 This project predicts which machines may fail and then plans which technician should check them, and in which shift.
 
 It uses MySQL, scikit-learn, PuLP and Streamlit, with the AI4I 2020 dataset from UCI. The dataset is synthetic, which means
