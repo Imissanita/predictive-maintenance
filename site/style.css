@@ -1,0 +1,23 @@
+:root { --main: #1e5f4b; --second: #d06a1c; --page: #eef3f5; --ink: #17262e; --soft: #4d616b; --line: #b8c8d0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.08rem/1.6 "Trebuchet MS", Verdana, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.55rem; line-height: 1.25; margin: 3.25rem 0 .5rem; }
+p { max-width: 44rem; }
+a { color: var(--main); }
+label { display: block; }
+select, button, input[type=number] { font: inherit; color: inherit; }
+select { padding: .45rem .6rem; border: 2px solid var(--main); background: #fff; max-width: 100%; }
+input[type=range] { width: 100%; accent-color: var(--main); }
+:focus-visible { outline: 3px solid var(--second); outline-offset: 2px; }
+.chart { position: relative; height: 340px; background: #fff; padding: .9rem; margin: 1rem 0; }
+.chart.tall { height: 460px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem 2rem; margin: 1rem 0 1.5rem; }
+.result { font-size: 1.25rem; font-weight: bold; line-height: 1.45; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--soft); font-size: 1rem; }
+footer { margin-top: 3.5rem; border-top: 2px solid var(--line); padding-top: 1rem; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictive maintenance</title>
+<meta name="description" content="Which machines may fail, and is it worth sending a technician?">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Which machine will fail next?</h1>
+  <p id="intro"></p>
+
+  <h2>When do machines fail?</h2>
+  <label>Show failure rate by <select id="view"></select></label>
+  <div class="chart"><canvas id="rate-chart" role="img" aria-label="Bar chart of failure rate"></canvas></div>
+  <p class="note" id="rate-note"></p>
+
+  <h2>How careful should the alarm be?</h2>
+  <p>The random forest gives every machine a risk. Move the slider to choose how high the risk must be before the alarm rings.</p>
+  <div class="controls"><label>Alarm when the risk is at least <b id="cut-v"></b><input type="range" id="cut" min="1" max="95" step="1"></label></div>
+  <p class="result" id="alarm" role="status"></p>
+  <div class="chart"><canvas id="alarm-chart" role="img" aria-label="Bar chart of failures found, failures missed and false alarms"></canvas></div>
+  <p class="note" id="alarm-note"></p>
+
+  <h2>Two models</h2>
+  <div class="scroll"><table id="models"></table></div>
+
+  <h2>Who should check which machine?</h2>
+  <p>A planning model assigns technicians to machines and shifts. It was compared with first come, first served (FCFS) on 20 random groups of
+    60 machines.</p>
+  <div class="scroll"><table id="plans"></table></div>
+  <p id="plan-note"></p>
+
+  <h2>Limits</h2>
+  <p>The dataset is synthetic, so this does not describe a real factory. All wages, repair costs and shift limits are made-up examples. The
+    schedules on this page were calculated before. To change the costs, run the full version from GitHub.</p>
+  <footer>
+    <p>Data: <a href="https://doi.org/10.24432/C5HS5C">AI4I 2020 Predictive Maintenance Dataset</a>, UCI (CC BY 4.0).</p>
+    <p><a href="https://github.com/Imissanita/predictive-maintenance">Code on GitHub</a></p>
+    <p>Anita Dhanuk, <a href="https://www.anita-dhanuk.com.np/">portfolio</a></p>
+  </footer>
+</main>
+<script src="chart.umd.js"></script>
+<script src="data.js"></script>
+<script src="helpers.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
